@@ -13,7 +13,6 @@ public class StreamingService {
         this.repository = repository;
     }
 
-    // AGREGAR
     public String agregarPeliculas(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             return "El nombre de la película no puede ser vacío ni nulo";
@@ -27,12 +26,10 @@ public class StreamingService {
         return "Película agregada correctamente";
     }
 
-    // LISTAR
     public List<String> listarPeliculas() {
         return repository.listarPeliculas();
     }
 
-    // ELIMINAR
     public String eliminarPeliculas(String nombre) {
         if (!repository.existePeliculas(nombre)) {
             return "Película no encontrada";
@@ -42,7 +39,6 @@ public class StreamingService {
         return "Película eliminada correctamente";
     }
 
-    // MODIFICAR
     public String modificarPeliculas(String antiguo, String nuevo) {
         if (!repository.existePeliculas(antiguo)) {
             return "Película no encontrada";
@@ -60,7 +56,6 @@ public class StreamingService {
         return "Película actualizada correctamente";
     }
 
-    // BUSCAR
     public String buscarPeliculas(String nombre) {
         if (repository.existePeliculas(nombre)) {
             return "La película existe: " + nombre;
